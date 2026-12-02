@@ -40,8 +40,8 @@ cd ~/claude-toolkit
 | `/commit` | Stage changes, verify docs, prepare commit |
 | `/smoke-test` | Generate and run an interactive smoke test for a ticket |
 | `/walkthrough` | Write and open a readable walkthrough of a branch's diff, concept by concept, tied to the plan (an orientation, not a review); `clean` removes it |
-| `/complete` | Complete a ticket with CHANGELOG/README updates |
-| `/archive` | Archive a completed ticket from TICKETS.md to ARCHIVED_TICKETS.md (keeps the full spec, closes the linked issue) |
+| `/complete` | Complete a ticket with CHANGELOG/README updates; archives it too when the project has `docs/ARCHIVED_TICKETS.md` |
+| `/archive` | Archive a completed ticket from TICKETS.md to ARCHIVED_TICKETS.md (keeps the full spec); `/complete` runs it for you, use it directly for tickets completed earlier |
 | `/pre-merge` | Generate merge request title and description |
 | `/sync` | Fetch/prune, fast-forward `main`/`dev` to origin, delete merged or gone local branches (`--rebase`, `--dry-run`); `/branch` runs it first |
 | `/estimate-context` | Estimate context usage for a plan |

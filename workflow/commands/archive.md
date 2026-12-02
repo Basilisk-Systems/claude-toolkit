@@ -6,7 +6,10 @@ allowed-tools: Bash, Read, Edit, Write, Grep, AskUserQuestion
 
 Archive the ticket: $ARGUMENTS
 
-This is the last wrap-up step for a ticket, run after `/complete` has marked it COMPLETE
+`/complete <ticket-id>` runs this procedure itself (its Step 10) in projects that have
+`docs/ARCHIVED_TICKETS.md`, so the usual wrap-up needs no separate `/archive`. Run this
+command directly for a ticket that was completed earlier, closed without `/complete`,
+or whose archive step stopped. Either way it comes after the ticket is marked COMPLETE
 and before `/commit`. It moves the ticket's full spec out of the active backlog so the
 record is kept but `TICKETS.md` stays lean. It edits files only; it never commits.
 

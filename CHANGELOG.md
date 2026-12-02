@@ -8,6 +8,14 @@ This repository is not versioned; entries are grouped by date under Unreleased.
 ## [Unreleased]
 
 ### Changed
+- 2026-12-02: `/complete <ticket-id>` now archives the ticket itself. Step 10 runs the
+  `/archive` procedure (Steps 2 to 9) when the project has `docs/ARCHIVED_TICKETS.md`,
+  so the move lands with the CHANGELOG update and the wrap-up is `/complete` → `/commit`.
+  Projects without that file are untouched (skipped silently, no file is created). Inside
+  `/complete` the "is it complete?" question is skipped and the linked issue is reported,
+  never closed (no PR exists yet at that point). The summary gains a "Ticket Archived"
+  block. `/archive` stays for tickets completed earlier or whose archive step stopped.
+  This replaces the 2026-10-27 hand-off pointer below.
 - 2026-10-31: `/branch` gains Step 0: run `/sync`, then check out the base
   (`CLAUDE.md` integration branch, else `dev` if on origin, else `main`) before creating
   the branch, so every ticket starts from a fresh base and stale local branches are
