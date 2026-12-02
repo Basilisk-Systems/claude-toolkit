@@ -204,12 +204,34 @@ The token match keeps `PROJ-1` from matching `PROJ-12`. Siblings are the plan's 
 - **Matches** → list each plan and walkthrough with its title and siblings, then ask via AskUserQuestion: **"Delete (Recommended)"** / **"Keep"**. On delete, `rm -r` exactly the listed paths. A walkthrough has no siblings and is deleted outright.
 - **Shared plans** — if a title names other ticket IDs too (e.g. `# PROJ-13 ∥ PROJ-6 ∥ PROJ-7: ...`), the plan still serves the other tickets. Note which ones and default to **Keep** unless the user confirms they are all complete.
 
-### Step 10: Archive the Ticket (if the project archives)
+### Step 10: Archive the Ticket (ticket IDs, in projects that archive)
 
-If `docs/ARCHIVED_TICKETS.md` exists, the project keeps finished specs out of the active
-backlog. Do not move the ticket here; tell the user the next step is `/archive <ticket-id>`
-(run before `/commit`, so the move lands in the same commit as the CHANGELOG update).
-If the file does not exist, skip silently.
+Run this step only when a ticket ID was given, Step 2 found the ticket in the tracking
+file, and `docs/ARCHIVED_TICKETS.md` exists (the project keeps finished specs out of the
+active backlog). Otherwise skip it silently: no archive file means the project does not
+archive, and this command never creates one.
+
+```bash
+ls docs/ARCHIVED_TICKETS.md 2>/dev/null
+```
+
+When it applies, archive the ticket now, so the move lands in the same commit as the
+CHANGELOG update. Follow the `/archive` procedure (`~/.claude/commands/archive.md`)
+for the same ticket ID, Steps 2 to 9, with these differences:
+
+- **Skip its Step 4** (the "is it complete?" question). Step 2 of this command has just
+  marked the ticket complete; boxes left open as `BLOCKED` are allowed.
+- **Its Step 8 is report-only here.** Check the issue's state and report it, but do not
+  ask to close it and do not close it: at this point the branch has no PR yet, so an
+  open issue is expected. Report "left open; close it after the merge (or the PR closes
+  it)".
+- **Its Step 9 report** goes into this command's summary (the "Ticket Archived" block)
+  instead of being printed on its own.
+
+If the archive procedure stops (ticket found more than once, a section with no clear
+end), report why under "Ticket Archived", leave both files as they were, and finish the
+remaining steps: the ticket is still complete, and `/archive <ticket-id>` can be run by
+hand once the file is fixed.
 
 ### Step 11: Output Summary
 
@@ -242,11 +264,15 @@ If the file does not exist, skip silently.
 ### Plan and Walkthrough Files
 - [Deleted: paths / Kept: paths (reason) / None found for TICKET-ID / N/A — no ticket ID]
 
+### Ticket Archived
+- [Yes: TICKETS.md lines N-M → docs/ARCHIVED_TICKETS.md; X active / Y archived; issue #N <state> / Not archived: <reason> / N/A — project has no docs/ARCHIVED_TICKETS.md / N/A — no ticket ID]
+
 ### Files Changed
 - [List of files modified during this task]
 
 ### Next Steps
-- `/archive <ticket-id>` (when docs/ARCHIVED_TICKETS.md exists), then `/commit`
+- `/commit` (the archive move, when one was made, is unstaged alongside the CHANGELOG update)
+- Close the linked issue after the merge if no PR closes it
 - [Any follow-up tasks or considerations]
 ```
 
