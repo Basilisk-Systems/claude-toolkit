@@ -8,6 +8,14 @@ This repository is not versioned; entries are grouped by date under Unreleased.
 ## [Unreleased]
 
 ### Changed
+- 2026-12-28: `react-core` routing guidance follows current React Router. The "React Router
+  v6" section becomes "React Router": framework mode first (`app/routes.ts`, route modules),
+  which the documentation recommends for a new project, with the `createBrowserRouter` and
+  `ProtectedRoute` examples kept under "Data Mode". Route modules are code-split
+  automatically, so the performance checklist no longer asks for `React.lazy()` on routes in
+  framework mode. Page metadata uses React 19's `<title>` and `<meta>` elements in the
+  component, which the documentation recommends over the `meta` export. Source: the React
+  Router 8.5 documentation, read 2026-12-28.
 - 2026-12-02: `/complete <ticket-id>` now archives the ticket itself. Step 10 runs the
   `/archive` procedure (Steps 2 to 9) when the project has `docs/ARCHIVED_TICKETS.md`,
   so the move lands with the CHANGELOG update and the wrap-up is `/complete` → `/commit`.
