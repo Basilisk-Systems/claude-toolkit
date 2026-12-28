@@ -7,7 +7,8 @@ description: React web app patterns with TypeScript, Vite, React Router, Tailwin
 
 ## Tech Stack
 - **Build**: Vite + TypeScript (strict mode)
-- **Routing**: React Router v6+
+- **Routing**: React Router (framework mode for a new project; data mode for an existing
+  `createBrowserRouter` app)
 - **Styling**: TailwindCSS + ShadCN/ui
 - **Testing**: Vitest + React Testing Library
 
@@ -256,7 +257,51 @@ export const MyComponent = memo(function MyComponent({
 
 ---
 
-## React Router v6
+## React Router
+
+React Router has three modes: framework, data and declarative. Its documentation recommends
+framework mode for a new project. Check which mode a project uses before writing routing code:
+`app/routes.ts` and `@react-router/dev` mean framework mode; `createBrowserRouter` means data mode.
+
+### Framework Mode
+
+Routes are configured in `app/routes.ts` and nested inside `app/root.tsx`. Each file the route
+table names is a route module: one page, with its component as the default export.
+
+```typescript
+// app/routes.ts
+import { index, route, type RouteConfig } from '@react-router/dev/routes';
+
+export default [
+  index('routes/home.tsx'),
+  route('pricing', 'routes/pricing.tsx'),
+  route('*', 'routes/not-found.tsx'),
+] satisfies RouteConfig;
+```
+
+```typescript
+// app/routes/pricing.tsx
+import type { Route } from './+types/pricing';
+
+export default function Pricing(_props: Route.ComponentProps) {
+  return (
+    <>
+      <title>Plans and pricing</title>
+      <meta name="description" content="Monthly and annual plans." />
+      <h1>Plans and pricing</h1>
+    </>
+  );
+}
+```
+
+- **Code splitting is automatic**: every route module is its own chunk. Do not wrap routes in
+  `React.lazy()` in framework mode.
+- **Page metadata**: since React 19, render `<title>` and `<meta>` in the component, as above.
+  The documentation recommends this over the route module's `meta` export, which still works.
+
+### Data Mode
+
+For an app that builds its own router object:
 
 ```typescript
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
@@ -400,5 +445,6 @@ export class ErrorBoundary extends Component<Props, State> {
 - [ ] Use `memo()` for components with object/function props
 - [ ] Use `useCallback()` for callbacks to memoized children
 - [ ] Use `useMemo()` for expensive computations
-- [ ] Lazy load routes with `React.lazy()` + `Suspense`
+- [ ] Code-split routes: automatic with route modules in framework mode; `React.lazy()` +
+      `Suspense` in data mode
 - [ ] Avoid inline object/array in JSX props
